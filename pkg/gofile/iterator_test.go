@@ -201,14 +201,19 @@ func TestIterator(t *testing.T) {
 			"other/other.go":       &fstest.MapFile{Data: []byte("package other")},
 		}
 
+		fsys, err := testFS.Sub("src")
+		if err != nil {
+			t.Fatal(err)
+		}
+
 		var visitedFiles []string
-		for path := range Iterator(testFS) {
+		for path := range Iterator(fsys) {
 			visitedFiles = append(visitedFiles, path)
 		}
 
 		expectedFiles := []string{
-			"src/app.go",
-			"src/subdir/helper.go",
+			"app.go",
+			"subdir/helper.go",
 		}
 
 		if len(visitedFiles) != len(expectedFiles) {
