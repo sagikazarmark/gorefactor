@@ -1,4 +1,4 @@
-package gofiles
+package gofile
 
 import (
 	"io/fs"
